@@ -1,0 +1,29 @@
+{
+  "legs": [
+    { "from": "plaza", "to": "hall", "time": [0, 10], "accessible": true, "pass": "a1" },
+    { "from": "hall", "to": "theater", "time": [12, 20], "accessible": true, "pass": "a2" },
+    { "from": "theater", "to": "lab", "time": [22, 30], "accessible": false, "pass": "a3" },
+    { "from": "theater", "to": "lab", "time": [22, 34], "accessible": true, "pass": "a4" },
+    { "from": "lab", "to": "plaza", "time": [35, 45], "accessible": true, "pass": null }
+  ],
+  "readers": {
+    "booth": { "codes": ["plaza", "hall", "theater", "lab"], "states": 12 },
+    "gate": { "codes": ["plaza", "hall", "theater"], "states": 4 }
+  },
+  "events": [
+    ["issue", "V", "alpha.visit", "booth"],
+    ["issue", "W", "alpha.visit", "gate"],
+    ["issue", "A", "alpha.visit", "booth", "accessible"],
+    ["issue", "S", "alpha.promo", "booth"],
+    ["confirm", "V", "gate"],
+    ["punch", "V", "a1", "hall", 10],
+    ["close", "theater", 15],
+    ["replan", "V", "booth"],
+    ["approve", "a9"],
+    ["replan", "V", "booth"],
+    ["confirm", "V", "booth"]
+  ],
+  "extra": [
+    { "from": "hall", "to": "lab", "time": [16, 26], "accessible": true, "pass": "a9" }
+  ]
+}

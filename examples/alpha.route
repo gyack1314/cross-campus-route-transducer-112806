@@ -1,0 +1,8 @@
+# 园区 alpha 的声明：引用其他运营方（beta）的线路
+entry plaza as Gate
+entry lab north-door as Lab
+entry lab south-door as Lab stairs
+# 串接 beta.loop 后再到 lab；同站两个入口展示别名相同，可达条件不同
+route visit = beta.loop lab
+# 空转接合法，但循环不得反复生成联票和优惠；coupon 未声明时该分支自然失效
+route promo = plaza (empty | coupon)* hall

@@ -1,0 +1,5 @@
+# 园区 beta 发布的站点码与线路
+entry plaza as Gate
+entry hall as Hall
+entry theater as Stage
+route loop = plaza hall theater
