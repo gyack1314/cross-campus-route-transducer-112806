@@ -1,0 +1,133 @@
+{
+  "legs": [
+    {
+      "from": "north",
+      "to": "bridge",
+      "time": [
+        10,
+        20
+      ],
+      "accessible": false,
+      "pass": "p1"
+    },
+    {
+      "from": "north",
+      "to": "service",
+      "time": [
+        10,
+        17
+      ],
+      "accessible": true,
+      "pass": "p1"
+    },
+    {
+      "from": "service",
+      "to": "ferry",
+      "time": [
+        16,
+        22
+      ],
+      "accessible": true,
+      "pass": "p2"
+    },
+    {
+      "from": "service",
+      "to": "shuttle",
+      "time": [
+        18,
+        30
+      ],
+      "accessible": true,
+      "pass": "p2"
+    },
+    {
+      "from": "bridge",
+      "to": "lab",
+      "time": [
+        22,
+        30
+      ],
+      "accessible": true,
+      "pass": "p2"
+    },
+    {
+      "from": "shuttle",
+      "to": "lab",
+      "time": [
+        31,
+        38
+      ],
+      "accessible": true,
+      "pass": null
+    },
+    {
+      "from": "ferry",
+      "to": "lab",
+      "time": [
+        23,
+        30
+      ],
+      "accessible": true,
+      "pass": null
+    }
+  ],
+  "readers": {
+    "desk": {
+      "codes": [
+        "north",
+        "service",
+        "ferry",
+        "bridge",
+        "shuttle",
+        "lab"
+      ],
+      "states": 20
+    },
+    "tiny": {
+      "codes": [
+        "north",
+        "service",
+        "ferry",
+        "lab"
+      ],
+      "states": 5
+    }
+  },
+  "events": [
+    [
+      "issue",
+      "T",
+      "alternate",
+      "desk"
+    ],
+    [
+      "punch",
+      "T",
+      "p1",
+      "service",
+      17
+    ],
+    [
+      "close",
+      "shuttle",
+      18
+    ],
+    [
+      "replan",
+      "T",
+      "desk"
+    ]
+  ],
+  "extra": [
+    {
+      "from": "service",
+      "to": "lab",
+      "time": [
+        24,
+        39
+      ],
+      "accessible": true,
+      "pass": "p3"
+    }
+  ]
+}

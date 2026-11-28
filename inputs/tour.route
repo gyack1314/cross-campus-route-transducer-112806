@@ -1,0 +1,8 @@
+entry north as Hall
+entry service as Hall
+entry bridge as Transfer
+entry ferry as Transfer
+route combined = north (bridge | service ferry) lab
+route alternate = north service shuttle lab
+route emergency = north service lab
+route risky = north (empty | coupon)* lab
